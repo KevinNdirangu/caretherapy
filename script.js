@@ -30,9 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- CONTACT FORM SUBMISSION USING MAILTO ---
+    // --- CONTACT FORM SUBMISSION USING EMAILJS ---
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
+
+    // IMPORTANT: Initialize EmailJS with your public key.
+    // Replace 'YOUR_PUBLIC_KEY' with your actual public key from EmailJS.com
+    emailjs.init({
+      publicKey: 'YOUR_PUBLIC_KEY',
+    });
 
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
@@ -48,16 +54,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Construct mailto URL
-            const mailtoLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-                `Name: ${name}\nEmail: ${email}\n\n${message}`
-            )}`;
+            showFormStatus('Sending message...', 'success');
 
-            // Open default email client
-            window.location.href = mailtoLink;
+            const templateParams = {
+                from_name: name,
+                reply_to: email,
+                subject: subject,
+                message: message
+            };
 
-            showFormStatus('Your email client has opened. Please send your message from there.', 'success');
-            contactForm.reset();
+            // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual EmailJS IDs
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
+                .then(function() {
+                    showFormStatus('Your message has been sent successfully!', 'success');
+                    contactForm.reset();
+                }, function(error) {
+                    console.error('EmailJS Error:', error);
+                    showFormStatus('Failed to send message. Please try again or use WhatsApp.', 'error');
+                });
         });
     }
 
