@@ -30,15 +30,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- CONTACT FORM SUBMISSION USING EMAILJS ---
+    // --- CONTACT FORM SUBMISSION USING WEB3FORMS ---
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
-
-    // IMPORTANT: Initialize EmailJS with your public key.
-    // Replace 'YOUR_PUBLIC_KEY' with your actual public key from EmailJS.com
-    emailjs.init({
-      publicKey: 'YOUR_PUBLIC_KEY',
-    });
 
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
@@ -56,22 +50,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
             showFormStatus('Sending message...', 'success');
 
-            const templateParams = {
-                from_name: name,
-                reply_to: email,
-                subject: subject,
-                message: message
-            };
-
-            // Replace 'YOUR_SERVICE_ID' and 'YOUR_TEMPLATE_ID' with your actual EmailJS IDs
-            emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', templateParams)
-                .then(function() {
+            // Web3Forms API submission
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    // IMPORTANT: Replace this with the Access Key sent to your email
+                    access_key: 'YOUR_WEB3FORMS_ACCESS_KEY',
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message
+                })
+            })
+            .then(async (response) => {
+                let json = await response.json();
+                if (response.status == 200) {
                     showFormStatus('Your message has been sent successfully!', 'success');
                     contactForm.reset();
-                }, function(error) {
-                    console.error('EmailJS Error:', error);
-                    showFormStatus('Failed to send message. Please try again or use WhatsApp.', 'error');
-                });
+                } else {
+                    console.error('Web3Forms Error:', json);
+                    showFormStatus(json.message || 'Failed to send message.', 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Web3Forms Error:', error);
+                showFormStatus('Something went wrong. Please try again or use WhatsApp.', 'error');
+            });
         });
     }
 
