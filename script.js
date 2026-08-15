@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // --- CONTACT FORM SUBMISSION USING WEB3FORMS ---
+    // --- CONTACT FORM SUBMISSION USING MAILTO ---
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
@@ -48,38 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            showFormStatus('Sending message...', 'success');
+            // Construct mailto URL
+            const mailtoLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\n\n${message}`
+            )}`;
 
-            // Web3Forms API submission
-            fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    // IMPORTANT: Replace this with the Access Key sent to your email
-                    access_key: 'YOUR_WEB3FORMS_ACCESS_KEY',
-                    name: name,
-                    email: email,
-                    subject: subject,
-                    message: message
-                })
-            })
-            .then(async (response) => {
-                let json = await response.json();
-                if (response.status == 200) {
-                    showFormStatus('Your message has been sent successfully!', 'success');
-                    contactForm.reset();
-                } else {
-                    console.error('Web3Forms Error:', json);
-                    showFormStatus(json.message || 'Failed to send message.', 'error');
-                }
-            })
-            .catch(error => {
-                console.error('Web3Forms Error:', error);
-                showFormStatus('Something went wrong. Please try again or use WhatsApp.', 'error');
-            });
+            // Open default email client
+            window.location.href = mailtoLink;
+
+            showFormStatus('Your email client has opened. Please send your message from there.', 'success');
+            contactForm.reset();
         });
     }
 
