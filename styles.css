@@ -424,3 +424,206 @@ footer {
         align-self: center; /* center buttons on mobile */
     }
 }
+
+/* Contact section refresh */
+.contact-section {
+    padding-top: 75px;
+    padding-bottom: 80px;
+}
+
+.contact-heading {
+    max-width: 760px;
+    margin: 0 auto 42px;
+    text-align: center;
+}
+
+.contact-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.contact-heading h2 {
+    margin-bottom: 16px;
+}
+
+.contact-heading > p {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 30px;
+    align-items: start;
+}
+
+.contact-info,
+.contact-form-card {
+    padding: 34px;
+    background: var(--card-bg);
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+}
+
+.contact-info {
+    background: #f1f4fa;
+}
+
+.contact-info h3,
+.contact-form-card h3 {
+    margin: 0 0 10px;
+    color: var(--primary-color);
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
+}
+
+.contact-info > p,
+.contact-form-intro {
+    margin: 0 0 24px;
+}
+
+.contact__methods {
+    display: grid;
+    gap: 14px;
+    margin: 26px 0;
+}
+
+.contact-method-card {
+    display: flex;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 14px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e1e5ed;
+    border-radius: 10px;
+    color: var(--text-color);
+}
+
+.contact-method-card:hover {
+    background: #fff;
+    border-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+.contact-method-icon {
+    display: grid;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8edf6;
+    color: var(--primary-color);
+    font-size: 1.35rem;
+}
+
+.contact-method-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.contact-method-copy strong {
+    color: var(--primary-color);
+}
+
+.contact-method-copy span {
+    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+}
+
+.contact-method-arrow {
+    align-self: center;
+    color: var(--secondary-color);
+    font-size: 1.15rem;
+}
+
+.contact-reassurance {
+    margin: 26px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid #dce2ed;
+    font-size: 0.92rem;
+}
+
+.contact-form-card .contact-form {
+    max-width: none;
+    margin: 0;
+}
+
+.contact-form-card .form-group {
+    margin-bottom: 17px;
+}
+
+.contact-form-card .form-group input,
+.contact-form-card .form-group textarea {
+    box-sizing: border-box;
+    background: #fbfcfe;
+}
+
+.contact-form-card .form-group textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.form-actions .contact-btn {
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+}
+
+.contact-btn.whatsapp-btn {
+    background: #426f68;
+}
+
+.contact-btn.whatsapp-btn:hover {
+    background: #345a54;
+}
+
+.contact-form-note {
+    margin: 16px 0 0;
+    color: #68747d;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-info,
+    .contact-form-card {
+        padding: 24px;
+    }
+
+    .contact-heading h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-method-card {
+        padding: 13px;
+    }
+}
