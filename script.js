@@ -71,25 +71,30 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- SEND VIA WHATSAPP ---
-    const whatsappBtn = document.getElementById('sendWhatsApp'); // fixed ID to match HTML
+    const whatsappBtn = document.getElementById('sendWhatsApp');
     if (whatsappBtn) {
-        whatsappBtn.addEventListener('click', (e) => {
-            e.preventDefault();
+        whatsappBtn.addEventListener('click', () => {
+            if (!contactForm.reportValidity()) return;
 
-            const name = document.getElementById('name').value || 'Anonymous';
-            const email = document.getElementById('email').value || 'Not provided';
-            const subject = document.getElementById('subject').value || 'No subject';
-            const message = document.getElementById('message').value || 'No message';
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const subject = document.getElementById('subject').value.trim();
+            const message = document.getElementById('message').value.trim();
 
-            const whatsappMessage = `Hello ${THERAPIST_NAME},%0A%0A` +
-                `You have a new inquiry via your website.%0A%0A` +
-                `👤 Name: ${name}%0A` +
-                `📧 Email: ${email}%0A` +
-                `📝 Subject: ${subject}%0A` +
-                `💬 Message: ${message}`;
+            const whatsappMessage = [
+                `Hello ${THERAPIST_NAME},`,
+                '',
+                'I am getting in touch through your website.',
+                '',
+                `Name: ${name}`,
+                `Email: ${email}`,
+                `Subject: ${subject}`,
+                '',
+                message
+            ].join('\n');
 
-            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
-            window.open(whatsappUrl, '_blank');
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+            window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         });
     }
 
