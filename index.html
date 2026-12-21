@@ -179,46 +179,68 @@
             <a href="#contact" class="cta__button">Book a Session</a>
         </section>
 
-        <section id="contact">
-            <h2>Let's Connect</h2>
-            <p>Reaching out is a sign of strength. I'm here to listen and support you. Please use the form below, or connect via email or WhatsApp.</p>
-            <div class="contact__methods">
-                 <a href="mailto:conniemuriithi068@gmail.com" class="contact-method" aria-label="Send email to Conylader Muriithi">
-                    <svg class="method-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                    </svg>
-                    <span>Email Me</span>
-                </a>
-                <a href="https://wa.me/254741629462" class="contact-method" aria-label="Open WhatsApp chat with Conylader Muriithi">
-                    <svg class="method-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.31 20.62C8.75 21.41 10.37 21.82 12.04 21.82C17.5 21.82 21.95 17.37 21.95 11.91C21.95 6.45 17.5 2 12.04 2ZM17.26 15.26C17.06 15.75 16.02 16.29 15.53 16.34C15.04 16.39 14.31 16.45 14.01 16.25C13.71 16.05 12.98 15.8 12.11 15.02C10.98 14.02 10.37 12.82 10.17 12.52C9.97 12.22 10.17 12.07 10.32 11.92C10.47 11.77 10.62 11.57 10.77 11.37C10.92 11.17 10.97 11.02 10.87 10.82C10.77 10.62 10.29 9.42 10.09 8.93C9.89 8.44 9.69 8.54 9.54 8.54C9.39 8.54 9.09 8.54 8.79 8.54C8.49 8.54 8.04 8.64 7.69 8.99C7.34 9.34 6.57 10.02 6.57 11.22C6.57 12.42 7.74 13.57 7.94 13.77C8.14 13.97 10.29 17.07 13.38 18.52C14.2 18.89 14.8 19.1 15.25 19.22C15.93 19.42 16.54 19.37 16.94 19.02C17.39 18.62 17.74 17.9 17.89 17.4C18.04 16.9 18.04 16.5 17.99 16.4C17.94 16.3 17.46 15.46 17.26 15.26Z"/>
-                    </svg>
-                    <span>WhatsApp</span>
-                </a>
+        <section id="contact" class="contact-section">
+            <div class="contact-heading">
+                <span class="contact-eyebrow">A FIRST STEP, AT YOUR PACE</span>
+                <h2>Let's Start a Conversation</h2>
+                <p>Whether you have a question, want to understand how therapy works, or feel ready to book a session, you're welcome to reach out. You don't need to have everything figured out before you get in touch.</p>
             </div>
-            <form class="contact-form" id="contactForm">
-                <div class="form-status" id="formStatus"></div>
-                <div class="form-group">
-                    <label for="name">Full Name</label>
-                    <input type="text" id="name" name="name" placeholder="e.g Conylader Muriithi" required>
+
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <h3>There are a few ways to reach me.</h3>
+                    <p>Choose whichever feels most comfortable. You can send a message directly or use the form and I'll get back to you.</p>
+
+                    <a href="mailto:conniemuriithi068@gmail.com" class="contact-method contact-method-card" aria-label="Email Conylader Muriithi">
+                        <span class="contact-method-icon" aria-hidden="true">✉</span>
+                        <span class="contact-method-copy">
+                            <strong>Email</strong>
+                            <span>conniemuriithi068@gmail.com</span>
+                        </span>
+                        <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="https://wa.me/254741629462" class="contact-method contact-method-card" target="_blank" rel="noopener noreferrer" aria-label="Message Conylader Muriithi on WhatsApp">
+                        <span class="contact-method-icon" aria-hidden="true">☏</span>
+                        <span class="contact-method-copy">
+                            <strong>WhatsApp</strong>
+                            <span>Send a direct message</span>
+                        </span>
+                        <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <p class="contact-reassurance">Your enquiry will be treated with care and discretion. Share only what you're comfortable sharing at this stage.</p>
                 </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+
+                <div class="contact-form-card">
+                    <h3>Send an enquiry</h3>
+                    <p class="contact-form-intro">Fill in the details below and choose how you'd like to send your message.</p>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                        <div class="form-group">
+                            <label for="name">Your name</label>
+                            <input type="text" id="name" name="name" placeholder="How should I address you?" autocomplete="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">What would you like to discuss?</label>
+                            <input type="text" id="subject" name="subject" placeholder="e.g. Booking a consultation" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Write as much or as little as you feel comfortable sharing..." required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="contact-btn">Send by Email</button>
+                            <button type="button" id="sendWhatsApp" class="contact-btn whatsapp-btn">Send by WhatsApp</button>
+                        </div>
+                        <p class="contact-form-note">This form opens your chosen email or WhatsApp app with your message ready to send. It does not submit or store your details on this website.</p>
+                    </form>
                 </div>
-                <div class="form-group">
-                    <label for="subject">Subject</label>
-                    <input type="text" id="subject" name="subject" placeholder="How can I help you today?" required>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" placeholder="Share your thoughts or questions here..." required></textarea>
-                </div>
-                <div class="form-actions">
-    <button type="submit" class="contact-btn">Send via Email</button>
-    <button type="button" id="sendWhatsApp" class="contact-btn whatsapp-btn">Send via WhatsApp</button>
-</div>
-            </form>
+            </div>
         </section>
     </main>
 
