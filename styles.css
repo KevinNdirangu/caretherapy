@@ -627,3 +627,24 @@ footer {
         padding: 13px;
     }
 }
+
+
+/* Header brand identity */
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-name {
+    font-size: 1em;
+}
+
+.logo-brand {
+    margin-top: 3px;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--secondary-color);
+}
