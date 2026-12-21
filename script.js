@@ -48,13 +48,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Construct mailto URL
-            const mailtoLink = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-                `Name: ${name}\nEmail: ${email}\n\n${message}`
-            )}`;
+            // Open a pre-filled Gmail compose window in a new tab
+            const emailBody = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+            const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
 
-            // Open the default email handler in a new tab/window
-            window.open(mailtoLink, '_blank');
+            window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
 
             showFormStatus('Your email client has opened. Please send your message from there.', 'success');
             contactForm.reset();
