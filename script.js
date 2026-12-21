@@ -53,8 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 `Name: ${name}\nEmail: ${email}\n\n${message}`
             )}`;
 
-            // Open default email client
-            window.location.href = mailtoLink;
+            // Open the default email handler in a new tab/window
+            window.open(mailtoLink, '_blank');
 
             showFormStatus('Your email client has opened. Please send your message from there.', 'success');
             contactForm.reset();
