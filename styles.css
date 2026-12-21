@@ -636,15 +636,18 @@ footer {
     line-height: 1.2;
 }
 
-.logo-name {
-    font-size: 1em;
+.logo-brand {
+    font-size: 1.12em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--primary-color);
 }
 
-.logo-brand {
-    margin-top: 3px;
+.logo-name {
+    margin-top: 2px;
     font-family: var(--font-body);
-    font-size: 0.68rem;
+    font-size: 0.58em;
     font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--secondary-color);
+    letter-spacing: 0.04em;
+    color: var(--text-color);
 }
